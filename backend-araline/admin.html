@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Araline Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f6f9; }
+        .nav-tabs .nav-link.active { font-weight: bold; border-top: 3px solid #D500F9; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark mb-4 shadow-sm">
+        <div class="container">
+            <span class="navbar-brand fw-bold">🛡️ Gestión Araline</span>
+            <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-shop"></i> Ver Tienda</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-3">Panel de Administración</h2>
+        <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inventario">📦 Inventario (Productos)</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pedidos">🚚 Pedidos y Envíos</button>
+            </li>
+        </ul>
+
+        <div class="tab-content bg-white p-4 border border-top-0 shadow-sm rounded-bottom">
+            
+            <div class="tab-pane fade show active" id="inventario">
+                
+                <div class="card mb-4 bg-light border-0">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary"><i class="bi bi-plus-circle-fill"></i> Agregar Nuevo Producto</h5>
+                        <form id="add-product-form" enctype="multipart/form-data">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="small text-muted">Nombre</label>
+                                    <input type="text" class="form-control" name="nombre" placeholder="Ej: Polera" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="small text-muted">Precio</label>
+                                    <input type="number" class="form-control" name="precio" placeholder="$" required>
+                                </div>
+                                
+                                <div class="col-md-3">
+                                    <label class="small text-muted">Categoría</label>
+                                    <div class="input-group">
+                                        <select class="form-select" name="categoria" id="category-select" required>
+                                            <option value="" disabled selected>Cargando...</option>
+                                        </select>
+                                        <button class="btn btn-outline-success" type="button" onclick="addNewCategory()" title="Nueva Categoría">
+                                            <i class="bi bi-plus-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <label class="small text-muted">Stock</label>
+                                    <input type="number" class="form-control" name="stock" placeholder="Cant." required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="small text-muted">Tallas (separar con comas)</label>
+                                    <input type="text" class="form-control" name="tallas" placeholder="Ej: S, M, L, XL" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="small text-muted">Imagen</label>
+                                    <input type="file" class="form-control" name="imagen" accept="image/*" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="small text-muted">Descripción Detallada</label>
+                                    <textarea class="form-control" name="descripcion" rows="2" placeholder="Ej: Material, Tallas, Cuidados..." required></textarea>
+                                </div>
+                                <div class="col-12 text-end">
+                                    <button type="submit" class="btn btn-success fw-bold">Guardar Producto</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <h5 class="text-secondary">Inventario Actual</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-table">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pedidos">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-secondary mb-0">Listado de Ventas</h5>
+                    <button class="btn btn-sm btn-outline-primary" onclick="loadAdminOrders()"><i class="bi bi-arrow-clockwise"></i> Refrescar</button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Fecha</th>
+                                <th>Cliente / Dirección</th>
+                                <th>Total</th>
+                                <th>Estado Actual</th>
+                                <th>Cambiar Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-table">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal fade" id="editProductModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">✏️ Editar Producto</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-product-form">
+                    <input type="hidden" id="edit-id"> <div class="mb-2">
+                        <label class="small text-muted">Nombre</label>
+                        <input type="text" id="edit-nombre" class="form-control" required>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="small text-muted">Precio</label>
+                            <input type="number" id="edit-precio" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="small text-muted">Stock</label>
+                            <input type="number" id="edit-stock" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="small text-muted">Categoría</label>
+                        <select id="edit-categoria" class="form-select" required>
+                            </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="small text-muted">Tallas (Separadas por coma)</label>
+                        <input type="text" id="edit-tallas" class="form-control" placeholder="S, M, L">
+                    </div>
+                    <div class="mb-3">
+                        <label class="small text-muted">Descripción</label>
+                        <textarea id="edit-descripcion" class="form-control" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-3 p-2 border rounded bg-light">
+                        <label class="small text-muted fw-bold">Cambiar Imagen (Opcional)</label>
+                        <input type="file" id="edit-imagen" class="form-control text-sm" accept="image/*">
+                        <small class="text-danger" style="font-size:0.7em">* Si no seleccionas nada, se mantiene la foto actual.</small>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary fw-bold">GUARDAR CAMBIOS</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // 1. INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCategories();
+            loadAdminProducts();
+            loadAdminOrders();
+            
+            // CONFIGURAR BOTÓN GUARDAR EDICIÓN
+            const editForm = document.getElementById('edit-product-form');
+            if(editForm) {
+                editForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    await saveProductChanges();
+                });
+            }
+        });
+
+        // 2. CARGAR CATEGORÍAS
+        async function loadCategories() {
+            const select = document.getElementById('category-select');
+            const editSelect = document.getElementById('edit-categoria'); // Select del Modal
+            
+            try {
+                const res = await fetch(`${API_URL}/categorias`);
+                const categorias = await res.json();
+                
+                // Llenar select de "Agregar Producto"
+                if(select) {
+                    select.innerHTML = '<option value="" disabled selected>Seleccione...</option>';
+                    categorias.forEach(c => select.innerHTML += `<option value="${c.nombre}">${c.nombre}</option>`);
+                }
+
+                // Llenar select de "Editar Producto" (Modal)
+                if(editSelect) {
+                    editSelect.innerHTML = '';
+                    categorias.forEach(c => editSelect.innerHTML += `<option value="${c.nombre}">${c.nombre}</option>`);
+                }
+
+            } catch (error) { console.error("Error cargando categorías"); }
+        }
+
+        // 3. AGREGAR NUEVA CATEGORÍA
+        async function addNewCategory() {
+            const { value: nombreCat } = await Swal.fire({
+                title: 'Nueva Categoría',
+                input: 'text',
+                inputPlaceholder: 'Ej: Zapatos',
+                showCancelButton: true
+            });
+
+            if (nombreCat) {
+                await fetch(`${API_URL}/categorias`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre: nombreCat })
+                });
+                Swal.fire('Creada', `Categoría "${nombreCat}" agregada`, 'success');
+                loadCategories();
+            }
+        }
+
+        // 4. CARGAR PRODUCTOS (TABLA)
+        async function loadAdminProducts() {
+            try {
+                const res = await fetch(`${API_URL}/productos`);
+                const products = await res.json();
+                const table = document.getElementById('admin-products-table');
+                table.innerHTML = '';
+                
+                products.forEach(p => {
+                    table.innerHTML += `
+                        <tr>
+                            <td><img src="${p.imagen}" width="50" height="50" class="rounded border" style="object-fit:cover;"></td>
+                            <td class="fw-bold">${p.nombre}</td>
+                            <td><span class="badge bg-light text-dark border">${p.categoria}</span></td>
+                            <td>$${p.precio.toLocaleString('es-CL')}</td>
+                            <td><span class="badge bg-secondary fs-6">${p.stock}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary mb-1" onclick="openEditModal(${p.id})" title="Editar Todo">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger mb-1" onclick="deleteProduct(${p.id})" title="Eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>`;
+                });
+            } catch (error) { console.error("Error cargando productos:", error); }
+        }
+
+        // 5. AGREGAR PRODUCTO (Formulario Principal)
+        document.getElementById('add-product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target); 
+            try {
+                const response = await fetch(`${API_URL}/productos`, { method: 'POST', body: formData });
+                if (response.ok) {
+                    Swal.fire('Guardado', 'Producto agregado', 'success');
+                    loadAdminProducts();
+                    e.target.reset();
+                } else {
+                    Swal.fire('Error', 'No se pudo guardar', 'error');
+                }
+            } catch (error) { console.error(error); }
+        });
+
+        // 6. FUNCIONES DE EDICIÓN (LAS QUE FALTABAN)
+        
+        // A) Abrir el Modal con los datos
+        async function openEditModal(id) {
+            try {
+                const res = await fetch(`${API_URL}/productos`);
+                const products = await res.json();
+                const p = products.find(prod => prod.id === id);
+                if(!p) return;
+
+                // Llenar formulario
+                document.getElementById('edit-id').value = p.id;
+                document.getElementById('edit-nombre').value = p.nombre;
+                document.getElementById('edit-precio').value = p.precio;
+                document.getElementById('edit-stock').value = p.stock;
+                document.getElementById('edit-categoria').value = p.categoria; // El select ya debe tener las opciones
+                document.getElementById('edit-tallas').value = p.tallas || '';
+                document.getElementById('edit-descripcion').value = p.descripcion || '';
+                document.getElementById('edit-imagen').value = ''; // Reset imagen
+
+                // Mostrar Modal
+                new bootstrap.Modal(document.getElementById('editProductModal')).show();
+            } catch (e) { console.error(e); }
+        }
+
+        // B) Guardar los Cambios (Enviar al Servidor)
+        async function saveProductChanges() {
+            const id = document.getElementById('edit-id').value;
+            const formData = new FormData();
+            
+            formData.append('nombre', document.getElementById('edit-nombre').value);
+            formData.append('precio', document.getElementById('edit-precio').value);
+            formData.append('stock', document.getElementById('edit-stock').value);
+            formData.append('categoria', document.getElementById('edit-categoria').value);
+            formData.append('tallas', document.getElementById('edit-tallas').value);
+            formData.append('descripcion', document.getElementById('edit-descripcion').value);
+
+            const fileInput = document.getElementById('edit-imagen');
+            if (fileInput.files.length > 0) {
+                formData.append('imagen', fileInput.files[0]);
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/productos/${id}`, {
+                    method: 'PUT',
+                    body: formData
+                });
+                
+                if (res.ok) {
+                    Swal.fire('¡Actualizado!', 'Producto modificado correctamente.', 'success');
+                    // Cerrar modal
+                    const modalEl = document.getElementById('editProductModal');
+                    const modal = bootstrap.Modal.getInstance(modalEl);
+                    modal.hide();
+                    loadAdminProducts(); // Refrescar tabla
+                } else {
+                    Swal.fire('Error', 'No se pudo actualizar.', 'error');
+                }
+            } catch (error) { console.error(error); }
+        }
+
+        // 7. ELIMINAR PRODUCTO
+        async function deleteProduct(id) {
+            if(confirm('¿Eliminar producto?')) {
+                await fetch(`${API_URL}/productos/${id}`, { method: 'DELETE' });
+                loadAdminProducts();
+            }
+        }
+
+        // 8. GESTIÓN DE PEDIDOS
+        async function loadAdminOrders() {
+            const table = document.getElementById('admin-orders-table');
+            try {
+                const res = await fetch(`${API_URL}/admin/pedidos`);
+                const orders = await res.json();
+                
+                table.innerHTML = ''; 
+                if(orders.length === 0) {
+                    table.innerHTML = '<tr><td colspan="6" class="text-center">No hay pedidos.</td></tr>';
+                    return;
+                }
+
+                orders.forEach(o => {
+                    let badgeClass = 'bg-secondary';
+                    if (o.estado === 'En Preparación') badgeClass = 'bg-warning text-dark';
+                    if (o.estado === 'Enviado') badgeClass = 'bg-primary';
+                    if (o.estado === 'Entregado') badgeClass = 'bg-success';
+                    if (o.estado === 'Cancelado') badgeClass = 'bg-danger';
+
+                    table.innerHTML += `
+                        <tr>
+                            <td class="fw-bold">#${o.id}</td>
+                            <td class="small">${new Date(o.fecha).toLocaleString()}</td>
+                            <td>
+                                <div class="fw-bold">${o.usuario_email}</div>
+                                <div class="small text-muted">${o.direccion}</div>
+                            </td>
+                            <td class="fw-bold text-success">$${o.total.toLocaleString('es-CL')}</td>
+                            <td><span class="badge ${badgeClass}">${o.estado}</span></td>
+                            <td>
+                                <select class="form-select form-select-sm" onchange="updateOrderStatus(${o.id}, this.value)">
+                                    <option value="" disabled selected>Cambiar estado...</option>
+                                    <option value="En Preparación">🟡 En Preparación</option>
+                                    <option value="Enviado">🔵 Enviado</option>
+                                    <option value="Entregado">🟢 Entregado</option>
+                                    <option value="Cancelado">🔴 Cancelado</option>
+                                </select>
+                            </td>
+                        </tr>`;
+                });
+            } catch (error) { console.error(error); }
+        }
+
+        async function updateOrderStatus(id, newStatus) {
+            await fetch(`${API_URL}/admin/pedidos/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ estado: newStatus })
+            });
+            const Toast = Swal.mixin({ toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+            Toast.fire({ icon: 'success', title: `Pedido #${id}: ${newStatus}` });
+            loadAdminOrders();
+        }
+    </script>
+</body>
+</html>

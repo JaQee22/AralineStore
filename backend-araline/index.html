@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araline Store - E-Commerce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-araline fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-bag-heart-fill"></i> Araline Store
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="bi bi-cart4"></i> Carrito <span id="cart-count" class="badge bg-warning text-dark">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+    <a class="nav-link" href="#" id="nav-account-btn" data-bs-toggle="modal" data-bs-target="#loginModal">
+        <i class="bi bi-person-circle"></i> Mi Cuenta
+    </a>
+</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero-section d-flex align-items-center text-white text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Compra fácil, rápido y seguro</h1>
+            <p class="lead">Las mejores tendencias en ropa casual y deportiva.</p>
+        </div>
+    </header>
+
+    <section id="catalogo" class="container py-5">
+        <h2 class="text-center mb-4 text-araline">Nuestros Productos</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-4 mb-2">
+                <input type="text" id="search-input" class="form-control" placeholder="🔍 Buscar producto...">
+            </div>
+            <div class="col-md-4 mb-2">
+                <select id="category-filter" class="form-select">
+                    <option value="all">Todas las categorías</option>
+                    <option value="casual">Casual</option>
+                    <option value="deportivo">Deportivo</option>
+                    <option value="infantil">Infantil</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row" id="product-container">
+            </div>
+    </section>
+
+    <div class="chatbot-container">
+        <button class="btn btn-primary rounded-circle p-3 shadow" id="chat-toggle">
+            <i class="bi bi-chat-dots-fill fs-4"></i>
+        </button>
+        <div class="card chat-window d-none" id="chat-window">
+            <div class="card-header bg-araline text-white">
+                Asistente Araline
+                <button type="button" class="btn-close btn-close-white float-end" id="chat-close"></button>
+            </div>
+            <div class="card-body chat-body" id="chat-messages">
+                <div class="msg-bot">¡Hola! Soy el asistente virtual. ¿En qué puedo ayudarte hoy?</div>
+            </div>
+            <div class="card-footer">
+                <input type="text" class="form-control" id="chat-input" placeholder="Escribe tu duda...">
+            </div>
+        </div>
+    </div>
+    <section class="container py-5 bg-light rounded my-5">
+        <h3 class="text-center text-araline mb-4 fw-bold">✨ Recomendado para ti</h3>
+        <p class="text-center text-muted mb-4">Basado en las tendencias de Araline</p>
+        <div class="row" id="recommendations-container">
+            </div>
+    </section>
+
+    <section class="container py-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-dark text-white text-center py-3">
+                        <h4 class="mb-0"><i class="bi bi-envelope-paper-fill"></i> Contáctanos</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="contact-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="contact-name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Correo</label>
+                                    <input type="email" class="form-control" id="contact-email" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Mensaje o Consulta</label>
+                                    <textarea class="form-control" id="contact-msg" rows="3" required></textarea>
+                                </div>
+                                <div class="col-12 text-end">
+                                    <button type="submit" class="btn btn-primary fw-bold">ENVIAR MENSAJE</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 Araline Store. Todos los derechos reservados.</p>
+            <small class="text-muted">Políticas de Privacidad | Términos y Condiciones | Envíos vía Chilexpress</small>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-araline text-white">
+                    <h5 class="modal-title">Tu Carrito de Compras</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items">
+                        <p class="text-center text-muted">El carrito está vacío.</p>
+                    </div>
+                    <div class="d-flex justify-content-between mt-3 fw-bold fs-5">
+                        <span>Total:</span>
+                        <span id="cart-total">$0</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Seguir comprando</button>
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#checkoutModal" data-bs-dismiss="modal">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-araline text-white">
+                    <h5 class="modal-title">Finalizar Compra</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="checkout-form">
+                        <h6 class="text-muted">Datos de Envío (Chilexpress Integration)</h6>
+                        <div class="mb-2"><input type="text" class="form-control" placeholder="Nombre Completo" required></div>
+                        <div class="mb-2"><input type="text" class="form-control" placeholder="Dirección" required></div>
+                        <div class="mb-2"><input type="email" class="form-control" placeholder="Correo Electrónico" required></div>
+                        
+                        <hr>
+                        <h6 class="text-muted">Pago Seguro (Webpay Plus / TBK)</h6>
+                        <div class="alert alert-info p-2 small">Estás en modo SANDBOX. No se cobrará dinero real.</div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="terms" required>
+                            <label class="form-check-label small" for="terms">Acepto los Términos y Condiciones y Política de Privacidad.</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Pagar con Webpay</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content gradient-card bg-dark text-white"> 
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="loginModalLabel">Acceso Araline</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-pills mb-3 nav-justified" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active bg-light text-dark" id="pills-login-tab" data-bs-toggle="pill" data-bs-target="#pills-login" type="button" role="tab">Ingresar</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-white" id="pills-register-tab" data-bs-toggle="pill" data-bs-target="#pills-register" type="button" role="tab">Registrarse</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="pills-tabContent">
+                        
+                        <div class="tab-pane fade show active" id="pills-login" role="tabpanel">
+                            <form id="login-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Correo Electrónico</label>
+                                    <input type="email" class="form-control" placeholder="ejemplo@correo.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" placeholder="******" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 fw-bold border-white">INICIAR SESIÓN</button>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-register" role="tabpanel">
+                            <form id="register-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre Completo</label>
+                                    <input type="text" class="form-control" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Correo Electrónico</label>
+                                    <input type="email" class="form-control" placeholder="ejemplo@correo.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" placeholder="******" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 fw-bold border-white">CREAR CUENTA</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="productDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-white text-dark">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="detail-img" src="" class="img-fluid rounded mb-3" style="max-height: 250px;">
+                    <h3 id="detail-name" class="fw-bold text-primary">Nombre</h3>
+                    <p id="detail-cat" class="text-muted small badge bg-light text-dark border">Categoría</p>
+                    
+                    <p id="detail-desc" class="lead fs-6 my-3">Descripción...</p>
+                    
+                    <div class="mb-3 w-50 mx-auto">
+                        <label class="small fw-bold">Elige tu talla:</label>
+                        <select id="detail-size" class="form-select text-center">
+                            </select>
+                    </div>
+
+                    <h2 id="detail-price" class="fw-bold my-3">$0</h2>
+                    <div class="d-grid">
+                        <button class="btn btn-dark fw-bold" id="detail-btn-add">AGREGAR AL CARRITO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content gradient-card bg-dark text-white border-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Mi Cuenta Araline</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="bg-white text-primary rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="bi bi-person-fill fs-2"></i>
+                        </div>
+                        <h4 id="profile-name" class="mt-2 mb-0">Cargando...</h4>
+                        <p id="profile-email" class="text-white-50 small mb-0">...</p>
+                    </div>
+
+                    <form id="profile-form">
+                        <div class="accordion accordion-flush rounded" id="profileAccordion">
+                            
+                            <div class="accordion-item bg-transparent border-0 mb-2">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-white text-dark rounded fw-bold shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAddress">
+                                        <i class="bi bi-geo-alt-fill me-2 text-danger"></i> Configurar Dirección
+                                    </button>
+                                </h2>
+                                <div id="collapseAddress" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
+                                    <div class="accordion-body bg-black bg-opacity-25 rounded-bottom mt-1 text-white">
+                                        <div class="row g-2">
+                                            <div class="col-8"><input type="text" id="p-calle" class="form-control form-control-sm" placeholder="Calle"></div>
+                                            <div class="col-4"><input type="text" id="p-numero" class="form-control form-control-sm" placeholder="Número"></div>
+                                            <div class="col-4"><input type="text" id="p-depto" class="form-control form-control-sm" placeholder="Depto"></div>
+                                            <div class="col-8">
+                                                <select id="p-region" class="form-select form-select-sm">
+                                                    <option value="">Región...</option>
+                                                    <option value="RM">Metropolitana</option>
+                                                    <option value="V">Valparaíso</option>
+                                                    <option value="VIII">Biobío</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-12"><input type="text" id="p-comuna" class="form-control form-control-sm" placeholder="Comuna"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item bg-transparent border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-white text-dark rounded fw-bold shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOrders">
+                                    <i class="bi bi-box-seam-fill me-2 text-primary"></i> Mis Compras y Envíos
+                                </button>
+                            </h2>
+                            <div id="collapseOrders" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
+                                <div class="accordion-body bg-black bg-opacity-25 rounded-bottom mt-1 text-white p-2">
+                                    <div id="user-orders-list" class="d-flex flex-column gap-2">
+                                        <p class="text-center text-white-50 small my-2">Cargando historial...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            </div>
+
+                            <div class="accordion-item bg-transparent border-0">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed bg-white text-dark rounded fw-bold shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePayment">
+                                        <i class="bi bi-credit-card-2-front-fill me-2 text-success"></i> Datos de Pago
+                                    </button>
+                                </h2>
+                                <div id="collapsePayment" class="accordion-collapse collapse" data-bs-parent="#profileAccordion">
+                                    <div class="accordion-body bg-black bg-opacity-25 rounded-bottom mt-1 text-white">
+                                        <select id="p-metodo" class="form-select form-select-sm mb-2">
+                                            <option value="Webpay">Webpay (Clásico)</option>
+                                            <option value="OneClick">Guardar Tarjeta (OneClick)</option>
+                                        </select>
+                                        
+                                        <div class="p-2 border border-secondary rounded">
+                                            <label class="small text-white-50">Número Tarjeta</label>
+                                            <input type="text" id="p-card-num" class="form-control form-control-sm mb-1" placeholder="**** **** **** 1234">
+                                            <label class="small text-white-50">Vencimiento</label>
+                                            <input type="text" id="p-card-exp" class="form-control form-control-sm" placeholder="MM/AA">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success fw-bold py-2">💾 GUARDAR CAMBIOS</button>
+                            <button type="button" class="btn btn-outline-light btn-sm" onclick="logout()">Cerrar Sesión</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> <script src="script.js"></script>
+</body>
+</html>
